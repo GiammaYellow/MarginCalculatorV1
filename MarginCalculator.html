@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulatore Agenti SumUp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --sumup-blue: #005CBF;
+            --sumup-blue-light: #F0F7FF;
+            --sumup-dark: #000000;
+            --sumup-text-muted: #666666;
+            --sumup-bg: #F7F8FA;
+            --sumup-magenta: #B32287;
+            --white: #ffffff;
+            --border: #E5E7EB;
+            --success: #16a34a;
+            --input-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--sumup-bg);
+            color: var(--sumup-dark);
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        .promo-banner {
+            background-color: var(--sumup-magenta);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            padding: 8px 10px;
+            letter-spacing: 0.3px;
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            margin-bottom: 20px;
+        }
+
+        .header-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo-text {
+            font-size: 42px;
+            font-weight: 800;
+            color: #000000;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            font-family: Arial, sans-serif;
+            text-transform: lowercase;
+        }
+
+        header h1 {
+            font-size: 15px;
+            color: var(--sumup-dark);
+            font-weight: 700;
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* AVVISO DI SICUREZZA PER WHATSAPP */
+        .whatsapp-warning {
+            background-color: #ef4444;
+            color: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.5;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .whatsapp-warning i {
+            font-size: 30px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .kpi-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            padding: 0 15px;
+            margin-bottom: 25px;
+        }
+
+        .kpi-card {
+            background: var(--white);
+            border-left: 5px solid var(--border);
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        .kpi-card.main-tpv { border-left-color: var(--sumup-blue); background: var(--sumup-blue-light); }
+        .kpi-card.highlight { border-left-color: var(--sumup-magenta); background: #FDF2FA; }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--sumup-text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--sumup-dark);
+        }
+
+        .kpi-card.highlight .kpi-value { color: var(--sumup-magenta); }
+        .kpi-card.main-tpv .kpi-value { color: var(--sumup-blue); }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--sumup-dark);
+            margin: 0 15px 10px 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-block {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 0 15px 25px 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sumup-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--sumup-dark);
+            text-align: right;
+        }
+
+        .input-field:focus { outline: none; border-color: var(--sumup-blue); }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-row:last-child { border-bottom: none; }
+
+        .card-info {
+            flex: 1;
+            padding-right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-icon {
+            width: 38px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon i { font-size: 26px; }
+        .card-icon i.fa-cc-visa { color: #01579B; }
+        .card-icon i.fa-cc-amex { color: #007CC4; }
+        .card-icon i.fa-globe { color: #0284c7; font-size: 22px; }
+
+        .maestro-logo-custom {
+            display: flex;
+            width: 28px;
+            height: 18px;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+        }
+        .maestro-circle { width: 16px; height: 16px; border-radius: 50%; position: absolute; }
+        .maestro-red { background: #CC0000; left: 0; z-index: 1; }
+        .maestro-blue { background: #0066CC; right: 0; z-index: 2; opacity: 0.85; }
+
+        .vpay-logo-custom {
+            background: #002060;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 9px;
+            padding: 3px 5px;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .vpay-logo-custom span { color: #FFC000; }
+
+        .card-details { display: flex; flex-direction: column; }
+        .card-name { font-size: 13px; font-weight: 700; color: var(--sumup-dark); }
+        .card-sub { font-size: 11px; color: var(--sumup-text-muted); margin-top: 2px; }
+
+        .volume-input-wrapper { width: 120px; }
+        .volume-input-wrapper .input-field { background-color: #FBFBFC; }
+
+        .action-section { display: flex; justify-content: center; margin-top: 25px; }
+
+        .reset-btn {
+            background: none;
+            color: var(--sumup-magenta);
+            border: 2px solid var(--sumup-magenta);
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <noscript>
+        <div class="whatsapp-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            ATTENZIONE: Hai aperto il file dentro un'app che blocca la calcolatrice (come WhatsApp o Mail).<br><br>
+            Per far comparire i volumi e usare lo strumento, clicca sui pallini o sulla freccia di condivisione e seleziona <strong>"Apri in Safari"</strong> o <strong>"Apri in Chrome"</strong>.
+        </div>
+    </noscript>
+
+    <div class="promo-banner">
+        Strumento non ufficiale • Configuratore margini Q3 2026
+    </div>
+
+    <header>
+        <div class="header-logo-container">
+            <div class="header-logo-text">sumup</div>
+        </div>
+        <h1>Simulatore per Agenti</h1>
+    </header>
+
+    <div class="kpi-container">
+        <div class="kpi-card main-tpv">
+            <div class="kpi-label">TPV</div>
+            <div class="kpi-value" id="kpi-total-tpv">0,00 €</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Commissioni Totali</div>
+            <div class="kpi-value" id="kpi-merchant-fees">0,00 €</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Net Revenue</div>
+            <div class="kpi-value" id="kpi-net-revenue">0,00 €</div>
+        </div>
+        <div class="kpi-card highlight">
+            <div class="kpi-label">Net Margin</div>
+            <div class="kpi-value" id="kpi-net-margin">0,00%</div>
+        </div>
+    </div>
+
+    <div class="section-title">1. Configura % Pricing Offerta</div>
+    <div class="card-block pricing-grid">
+        <div class="input-group">
+            <label><svg width="24" height="15" viewBox="0 0 24 15" style="vertical-align:middle; margin-right:4px;"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" opacity="0.8"/></svg>MC Debit %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-mc-debit" value="1.95">
+        </div>
+        <div class="input-group">
+            <label><svg width="24" height="15" viewBox="0 0 24 15" style="vertical-align:middle; margin-right:4px;"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" opacity="0.8"/></svg>MC Credit %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-mc-credit" value="1.95">
+        </div>
+        <div class="input-group">
+            <label><i class="fa-brands fa-cc-visa" style="color:#01579B;"></i> Visa Debit %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-visa-debit" value="1.95">
+        </div>
+        <div class="input-group">
+            <label><i class="fa-brands fa-cc-visa" style="color:#01579B;"></i> Visa Credit %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-visa-credit" value="1.95">
+        </div>
+        <div class="input-group">
+            <label><span class="maestro-logo-custom" style="width:18px; height:12px;"><span class="maestro-circle maestro-red" style="width:11px; height:11px;"></span><span class="maestro-circle maestro-blue" style="width:11px; height:11px; left:6px;"></span></span> Maestro / VPay %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-maestro-vpay" value="1.95">
+        </div>
+        <div class="input-group">
+            <label><i class="fa-brands fa-cc-amex" style="color:#007CC4;"></i> Amex %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-amex" value="1.95">
+        </div>
+        <div class="input-group">
+            <label><i class="fa-solid fa-globe" style="color:#0284c7;"></i> International %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-international" value="1.95">
+        </div>
+        <div class="input-group">
+            <label><i class="fa-solid fa-building" style="color:#4b5563;"></i> Corporate %</label>
+            <input type="text" inputmode="decimal" class="input-field pricing-in" id="p-corporate" value="1.95">
+        </div>
+    </div>
+
+    <div class="section-title">2. Inserisci Volumi per Carta €</div>
+    <div class="card-block" id="volumes-container"></div>
+
+    <div class="action-section">
+        <button class="reset-btn" onclick="resetForm()"><i class="fa-solid fa-arrow-rotate-left"></i> Azzera Dati</button>
+    </div>
+
+    <script>
+        const cardDatabase = [
+            { id: 0, seg: "Consumer", cir: "Mastercard", area: "Domestic-Intra_EEA", tipo: "Debit", inter: 0.0034, type: "mc" },
+            { id: 1, seg: "Consumer", cir: "Mastercard", area: "Domestic-Intra_EEA", tipo: "Credit", inter: 0.0044, type: "mc" },
+            { id: 2, seg: "Consumer", cir: "Mastercard", area: "International-EEA_UK", tipo: "Debit", inter: 0.0090, type: "mc" },
+            { id: 3, seg: "Consumer", cir: "Mastercard", area: "International-EEA_UK", tipo: "Credit", inter: 0.0146, type: "mc" },
+            { id: 4, seg: "Consumer", cir: "Visa", area: "Domestic-Intra_EEA", tipo: "Debit", inter: 0.0035, type: "fa", icon: "fa-brands fa-cc-visa" },
+            { id: 5, seg: "Consumer", cir: "Visa", area: "Domestic-Intra_EEA", tipo: "Credit", inter: 0.0044, type: "fa", icon: "fa-brands fa-cc-visa" },
+            { id: 6, seg: "Consumer", cir: "Visa", area: "International-EEA_UK", tipo: "Debit", inter: 0.0096, type: "fa", icon: "fa-brands fa-cc-visa" },
+            { id: 7, seg: "Consumer", cir: "Visa", area: "International-EEA_UK", tipo: "Credit", inter: 0.0115, type: "fa", icon: "fa-brands fa-cc-visa" },
+            { id: 24, seg: "Consumer", cir: "Maestro", area: "Domestic-Intra_EEA", tipo: "Debit", inter: 0.0034, type: "maestro" }, 
+            { id: 25, seg: "Consumer", cir: "VPay", area: "Domestic-Intra_EEA", tipo: "Debit", inter: 0.0035, type: "vpay" },    
+            { id: 8, seg: "Consumer", cir: "Amex", area: "Domestic-Intra_EEA", tipo: "Debit", inter: 0.0000, type: "fa", icon: "fa-brands fa-cc-amex" },
+            { id: 9, seg: "Consumer", cir: "Amex", area: "Domestic-Intra_EEA", tipo: "Credit", inter: 0.0118, type: "fa", icon: "fa-brands fa-cc-amex" },
+            { id: 10, seg: "Consumer", cir: "Amex", area: "International-EEA_UK", tipo: "Debit", inter: 0.0130, type: "fa", icon: "fa-brands fa-cc-amex" },
+            { id: 11, seg: "Consumer", cir: "Amex", area: "International-EEA_UK", tipo: "Credit", inter: 0.0132, type: "fa", icon: "fa-brands fa-cc-amex" },
+            { id: 16, seg: "Corporate", cir: "Mastercard", area: "Domestic-Intra_EEA", tipo: "Debit", inter: 0.0188, type: "mc" },
+            { id: 17, seg: "Corporate", cir: "Mastercard", area: "Domestic-Intra_EEA", tipo: "Credit", inter: 0.0158, type: "mc" },
+            { id: 18, seg: "Corporate", cir: "Mastercard", area: "International-EEA_UK", tipo: "Debit", inter: 0.0236, type: "mc" },
+            { id: 19, seg: "Corporate", cir: "Mastercard", area: "International-EEA_UK", tipo: "Credit", inter: 0.0288, type: "mc" },
+            { id: 20, seg: "Corporate", cir: "Visa", area: "Domestic-Intra_EEA", tipo: "Debit", inter: 0.0150, type: "fa", icon: "fa-brands fa-cc-visa" },
+            { id: 21, seg: "Corporate", cir: "Visa", area: "Domestic-Intra_EEA", tipo: "Credit", inter: 0.0156, type: "fa", icon: "fa-brands fa-cc-visa" },
+            { id: 22, seg: "Corporate", cir: "Visa", area: "International-EEA_UK", tipo: "Debit", inter: 0.0253, type: "fa", icon: "fa-brands fa-cc-visa" },
+            { id: 23, seg: "Corporate", cir: "Visa", area: "International-EEA_UK", tipo: "Credit", inter: 0.0268, type: "fa", icon: "fa-brands fa-cc-visa" }
+        ];
+
+        const container = document.getElementById('volumes-container');
+        cardDatabase.forEach(card => {
+            const geoLabel = card.area === "Domestic-Intra_EEA" ? "Domestica" : "Internazionale";
+            let iconHTML = '';
+            if (card.type === "mc") iconHTML = `<svg width="24" height="15" viewBox="0 0 24 15"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" opacity="0.8"/></svg>`;
+            else if (card.type === "maestro") iconHTML = `<div class="maestro-logo-custom"><span class="maestro-circle maestro-red"></span><span class="maestro-circle maestro-blue"></span></div>`;
+            else if (card.type === "vpay") iconHTML = `<div class="vpay-logo-custom">V<span>PAY</span></div>`;
+            else iconHTML = `<i class="${card.icon}"></i>`;
+
+            const row = document.createElement('div');
+            row.className = 'card-row';
+            row.innerHTML = `<div class="card-info"><div class="card-icon">${iconHTML}</div><div class="card-details"><div class="card-name">${card.seg} ${card.cir} ${card.tipo}</div><div class="card-sub">${geoLabel}</div></div></div><div class="volume-input-wrapper"><input type="text" inputmode="decimal" placeholder="0" class="input-field volume-in" data-id="${card.id}"></div>`;
+            container.appendChild(row);
+        });
+
+        function parseInputVal(idOrElement) {
+            let el = typeof idOrElement === 'string' ? document.getElementById(idOrElement) : idOrElement;
+            if (!el || !el.value) return 0;
+            let cleanStr = el.value.replace(',', '.');
+            let parsed = parseFloat(cleanStr);
+            return isNaN(parsed) ? 0 : parsed;
+        }
+
+        function calculate() {
+            const pMcDebit = parseInputVal('p-mc-debit') / 100;
+            const pMcCredit = parseInputVal('p-mc-credit') / 100;
+            const pVisaDebit = parseInputVal('p-visa-debit') / 100;
+            const pVisaCredit = parseInputVal('p-visa-credit') / 100;
+            const pMaestroVpay = parseInputVal('p-maestro-vpay') / 100;
+            const pAmex = parseInputVal('p-amex') / 100;
+            const pInt = parseInputVal('p-international') / 100;
+            const pCorp = parseInputVal('p-corporate') / 100;
+            const pFallback = 0.0195;
+
+            let totalTPV = 0, totalFees = 0, totalCosts = 0;
+
+            document.querySelectorAll('.volume-in').forEach(input => {
+                const vol = parseInputVal(input);
+                if (vol <= 0) return;
+                const card = cardDatabase.find(c => c.id === parseInt(input.getAttribute('data-id')));
+                let pricing = pFallback;
+
+                if (card.area === "International-EEA_UK") pricing = pInt;
+                else if (card.seg === "Corporate") pricing = pCorp;
+                else {
+                    if (card.cir === "Mastercard" && card.tipo === "Debit") pricing = pMcDebit;
+                    else if (card.cir === "Mastercard" && card.tipo === "Credit") pricing = pMcCredit;
+                    else if (card.cir === "Visa" && card.tipo === "Debit") pricing = pVisaDebit;
+                    else if (card.cir === "Visa" && card.tipo === "Credit") pricing = pVisaCredit;
+                    else if (card.cir === "Maestro" || card.cir === "VPay") pricing = pMaestroVpay;
+                    else if (card.cir === "Amex") pricing = pAmex;
+                }
+                totalTPV += vol; totalFees += vol * pricing; totalCosts += vol * card.inter;
+            });
+
+            document.getElementById('kpi-total-tpv').innerText = totalTPV.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+            document.getElementById('kpi-merchant-fees').innerText = totalFees.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+            const rev = totalFees - totalCosts;
+            document.getElementById('kpi-net-revenue').innerText = rev.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+            document.getElementById('kpi-net-margin').innerText = (totalTPV > 0 ? (rev / totalTPV) * 100 : 0).toFixed(2) + '%';
+        }
+
+        document.addEventListener('input', e => { if (e.target.classList.contains('volume-in') || e.target.classList.contains('pricing-in')) calculate(); });
+        function resetForm() { document.querySelectorAll('.volume-in').forEach(i => i.value = ''); calculate(); }
+        calculate();
+    </script>
+</body>
+</html>
